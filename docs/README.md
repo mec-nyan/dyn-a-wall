@@ -114,6 +114,12 @@ Those are expected errors and can _(and must)_ be handled properly.  To be hones
 program that I will only use myself, there's no need for that.  I'll just make sure to use my
 program properly.  But if we want to share with other people, error handling becomes important.
 
+## A possible flow
+
+Based on what we've established earlier, here's the possible flow of the program.
+
+![flow chart](./images/dynawall_flow.png)
+
 ---
 
 
