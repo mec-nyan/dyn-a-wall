@@ -44,6 +44,47 @@ If we choose to install the wallpaper, we'll need to
 > NOTE: `slide_show.xml` and `wallpaper.xml` are just example file names.  We'll add the ability to
 > customise these names in order to allow the creation of several, different slide shows.
 
+## User options
+
+I think that the program should be flexible enough to let me set i.e. the image duration or whether
+to install or not, etc.  And at the same time, provide sane default in each case.
+
+These are the possible options:
+
+- Name of the wallpaper.  Give it a name so we can create several slide shows that won't conflict
+  with each other and we can select which one to use in Gnome Settings (these slide shows will
+  appear in the background selection screen yeah!).
+- Images directory (where to find the images).
+- Image duration, in seconds.
+  - Nice to have: we can accept arguments for seconds, minutes, hours, etc.
+- Use transition.  In which case:
+  - Transition duration, in seconds.
+    - Also, we can accept other time units.
+- Copy images.  If we want to create a wallpaper that won't change if we rename/delete/move some of
+  the original images, we can copy them to the wallpaper's directory.  The preferred option is just
+  to link to the original images (no duplication).
+- Install the wallpaper or create it locally (let's say, in the current directory) for later use.
+
+For each option there's a valid default:
+
+- Name: "dynawall"
+- Images directory: "."
+- Duration: 5 minutes
+- Transition: No
+- Transition duration: 2 seconds [^1]
+- Copy: Link [^2]
+- Install: No (create locally)
+
+> _Nice to have: Look for images recursively from the selected directory.  Dialogue to select
+> between the images in the list._
+
+[^1] Why _transition-duration_ when the default is _no transition_?  Well, my dear friend.  
+The user may choose to _use transitions_ (i.e. passing the `--with-transition` flag)  
+without passing a value for the transition duration.  Defaults are important!
+
+[^2] We're not creating symlinks.  Just using the images' absolute path.
+
+
 ---
 
 Made with 💜 by humans.
