@@ -78,12 +78,56 @@ For each option there's a valid default:
 > _Nice to have: Look for images recursively from the selected directory.  Dialogue to select
 > between the images in the list._
 
+## What can possibly go wrong?
+
+Or the Error Handling Dilemma.
+
+You may be thinking _"This is such a simple script.  What can possibly go wrong?"_  A lot of stuff,
+my friend.  A lot!
+
+We may not need to manage the complexity of memory management, concurrency or 💩 like that.  But
+believe me when I tell you that, even in a simple program like this one, a lot of stuff can go
+wrong.  Let's tackle them one by one.
+
+- The are no images on the selected directory.
+- Wrong command line arguments, options or flags:
+  - Non-existent flag(s): probably a typo i.e. `--instal` (did you spot it?)
+  - Wrong values: `--duration true`[^3]
+    - A particular an important case: invalid directory (path)!
+    - The name is not valid (invalid characters??? Bad taste?)
+      - i.e. the user can pass `--name my/cool/name` which will break our little program 😝
+  - Wrong format: `--duration=100` (if we don't support that format)
+  - Other error parsing command line arguments [^4]
+- We fail to open or create the required directory tree (unlikely, but no impossible).
+- A wallpaper or slide show with the same name already exists.  In which case:
+  - For now, abort.
+  - Optimally:
+    - Check if it is exactly the same.  Otherwise, ask for a new name and append to the wallpaper
+      file.
+- We can fail to open or create the files.
+- We can fail to copy the images (if "copy" is set to true).
+- We can fail to write or close one of the files.
+  - Should we clean up after us?  There will be residual files lingering around?
+- Maybe other 💩 ...
+
+Those are expected errors and can _(and must)_ be handled properly.  To be honest, if this was a
+program that I will only use myself, there's no need for that.  I'll just make sure to use my
+program properly.  But if we want to share with other people, error handling becomes important.
+
+---
+
+
 [^1] Why _transition-duration_ when the default is _no transition_?  Well, my dear friend.  
-The user may choose to _use transitions_ (i.e. passing the `--with-transition` flag)  
+The user may choose to _use transitions_ (i.e. passing the `--with-transition`[^3] flag)  
 without passing a value for the transition duration.  Defaults are important!
 
 [^2] We're not creating symlinks.  Just using the images' absolute path.
 
+[^3] Not real flags or options!  Those just serve as examples.  Command line arguments,  
+flags and options will be set on the **real** program.
+
+[^4] Command line arguments may be part of a first approach.  A later version can replace those  
+with a small TUI/CLI selection-based settings (or we can keep both).
 
 ---
 
