@@ -123,17 +123,13 @@ Based on what we've established earlier, here's the possible flow of the program
 ---
 
 
-[^1] Why _transition-duration_ when the default is _no transition_?  Well, my dear friend.  
-The user may choose to _use transitions_ (i.e. passing the `--with-transition`[^3] flag)  
-without passing a value for the transition duration.  Defaults are important!
+[^1]: Why _transition-duration_ when the default is _no transition_?  Well, my dear friend.  The user may choose to _use transitions_ (i.e. passing the `--with-transition` flag (no, this is not a real flag (maybe)))) without passing a value for the transition duration.  Defaults are important!
 
-[^2] We're not creating symlinks.  Just using the images' absolute path.
+[^2]: We're not creating symlinks.  Just using the images' absolute path.
 
-[^3] Not real flags or options!  Those just serve as examples.  Command line arguments,  
-flags and options will be set on the **real** program.
+[^3]: Not real flags or options!  Those just serve as examples.  Command line arguments,flags and options will be set on the **real** program.
 
-[^4] Command line arguments may be part of a first approach.  A later version can replace those  
-with a small TUI/CLI selection-based settings (or we can keep both).
+[^4]: Command line arguments may be part of a first approach.  A later version can replace thosewith a small TUI/CLI selection-based settings (or we can keep both).
 
 ---
 
