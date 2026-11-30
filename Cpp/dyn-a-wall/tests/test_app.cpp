@@ -46,29 +46,29 @@ TEST_CASE( "Make slide show XML content (no transition).", "[app]" )
 	auto opts{ options::Options() };
 
 	std::string expected{ std::format( R"(<background>
-    <starttime>
-        <year>2000</year>
-        <month>1</month>
-        <day>1</day>
-        <hour>00</hour>
-        <minute>00</minute>
-        <second>00</second>
-    </starttime>
+	<starttime>
+		<year>2000</year>
+		<month>1</month>
+		<day>1</day>
+		<hour>00</hour>
+		<minute>00</minute>
+		<second>00</second>
+	</starttime>
 
-    <static>
-        <duration>{0}.0</duration>
-        <file>{1}</file>
-    </static>
+	<static>
+		<duration>{0}.0</duration>
+		<file>{1}</file>
+	</static>
 
-    <static>
-        <duration>{0}.0</duration>
-        <file>{2}</file>
-    </static>
+	<static>
+		<duration>{0}.0</duration>
+		<file>{2}</file>
+	</static>
 
-    <static>
-        <duration>{0}.0</duration>
-        <file>{3}</file>
-    </static>
+	<static>
+		<duration>{0}.0</duration>
+		<file>{3}</file>
+	</static>
 </background>
 )",
 	                                   opts.duration(), images.at( 0 ), images.at( 1 ),

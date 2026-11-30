@@ -192,7 +192,32 @@ namespace app
 	auto make_slide_show( const std::vector<std::string_view>& images, options::Options opts )
 		-> std::string
 	{
-		throw Error::not_implemented;
+		std::string content = R"(<background>
+	<starttime>
+		<year>2000</year>
+		<month>1</month>
+		<day>1</day>
+		<hour>00</hour>
+		<minute>00</minute>
+		<second>00</second>
+	</starttime>)";
+
+
+		for ( auto img : images )
+		{
+			content += std::format( R"(
+
+	<static>
+		<duration>{0}.0</duration>
+		<file>{1}</file>
+	</static>)",
+			                        opts.duration(), img );
+			// TODO: Transition?
+		}
+
+		content += "\n</background>\n";
+
+		return content;
 	}
 
 	auto make_wallpaper( const std::string& path ) -> std::string
