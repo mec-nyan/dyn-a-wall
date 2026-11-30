@@ -91,47 +91,47 @@ TEST_CASE( "Make slide show XML content (with transition).", "[app]" )
 	auto opts{ options::Options().with_transition( true ).with_transition_duration( 10 ) };
 
 	std::string expected{ std::format( R"(<background>
-    <starttime>
-        <year>2000</year>
-        <month>1</month>
-        <day>1</day>
-        <hour>00</hour>
-        <minute>00</minute>
-        <second>00</second>
-    </starttime>
+	<starttime>
+		<year>2000</year>
+		<month>1</month>
+		<day>1</day>
+		<hour>00</hour>
+		<minute>00</minute>
+		<second>00</second>
+	</starttime>
 
-    <static>
-        <duration>{0}.0</duration>
-        <file>{1}</file>
-    </static>
+	<static>
+		<duration>{0}.0</duration>
+		<file>{1}</file>
+	</static>
 
-    <transition type="overlay">
-        <duration>{4}.0</duration>
-        <from>{1}</from>
-        <to>{2}</to>
-    </transition>
+	<transition type="overlay">
+		<duration>{4}.0</duration>
+		<from>{1}</from>
+		<to>{2}</to>
+	</transition>
 
-    <static>
-        <duration>{0}.0</duration>
-        <file>{2}</file>
-    </static>
+	<static>
+		<duration>{0}.0</duration>
+		<file>{2}</file>
+	</static>
 
-    <transition type="overlay">
-        <duration>{4}.0</duration>
-        <from>{2}</from>
-        <to>{3}</to>
-    </transition>
+	<transition type="overlay">
+		<duration>{4}.0</duration>
+		<from>{2}</from>
+		<to>{3}</to>
+	</transition>
 
-    <static>
-        <duration>{0}.0</duration>
-        <file>{3}</file>
-    </static>
+	<static>
+		<duration>{0}.0</duration>
+		<file>{3}</file>
+	</static>
 
-    <transition type="overlay">
-        <duration>{4}.0</duration>
-        <from>{3}</from>
-        <to>{1}</to>
-    </transition>
+	<transition type="overlay">
+		<duration>{4}.0</duration>
+		<from>{3}</from>
+		<to>{1}</to>
+	</transition>
 </background>
 )",
 	                                   opts.duration(), images.at( 0 ), images.at( 1 ),

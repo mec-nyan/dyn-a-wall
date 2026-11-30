@@ -76,6 +76,7 @@ Flow:
 */
 
 #include "app.hpp"
+#include <algorithm>
 #include <print>
 
 using namespace std::literals::string_literals;
@@ -212,13 +213,34 @@ namespace app
 		<file>{1}</file>
 	</static>)",
 			                        opts.duration(), img );
-			// TODO: Transition?
+
+			if ( opts.transition() )
+			{
+				std::string_view next = { [ & ]() {
+					if ( img == images.back() )
+					{
+						return images.front();
+					}
+					auto next = std::ranges::find( images, img );
+					++next;
+					return *next;
+				}() };
+
+				content += std::format( R"(
+
+	<transition type="overlay">
+		<duration>{0}.0</duration>
+		<from>{1}</from>
+		<to>{2}</to>
+	</transition>)",
+				                        opts.transition_duration(), img, next );
+			}
 		}
 
 		content += "\n</background>\n";
 
 		return content;
-	}
+	}  // namespace app
 
 	auto make_wallpaper( const std::string& path ) -> std::string
 	{
