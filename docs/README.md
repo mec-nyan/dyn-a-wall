@@ -41,6 +41,58 @@ If we choose to install the wallpaper, we'll need to
 - Put the slide show XML file on `~/.local/share/backgrounds/[wallpaper_name]/slide_show.xml`, and
 - Place the wallpaper XML ifle on `~/.local/share/gnome-backgrounds-properties/wallpaper.xml`.
 
+We should end up with something like this:
+
+_(example: [dynawall_slide_show.xml](./examples/share/backgrounds/dynawall/dynawall_slide_show.xml))_
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<background>
+	<starttime>
+		<year>2001</year>
+		<month>01</month>
+		<day>01</day>
+		<hour>00</hour>
+		<minute>00</minute>
+		<second>00</second>
+	</starttime>
+
+	<static>
+		<duration>600.0</duration>
+		<file>/home/me/images/img1.png</file>
+	</static>
+
+	<transition>
+		<duration>1.0</duration>
+		<from>/home/me/images/img1.png</from>
+		<to>/home/me/images/img2.png</to>
+	</transition>
+
+    <!-- etc ... -->
+
+</background>
+```
+
+_(example:
+[dynawall_wallpaper.xml](./examples/share/gnome-background-properties/dynawall_wallpaper.xml))_
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpaper SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+	<!-- <wallpapers> can contain several <wallpaper> entries. -->
+	<wallpaper deleted="false">
+		<name>Dynawall</name>
+		<filename>/home/me/.local/share/backgrounds/dynawall/dynawall_slide_show.xml</filename>
+		<options>zoom</options>
+		<pcolor>#ffffff</pcolor>
+		<scolor>#000000</scolor>
+	</wallpaper>
+</wallpapers>
+```
+
+You can find the example files along with the required directory structure [here](./examples/share)
+
 > NOTE: `slide_show.xml` and `wallpaper.xml` are just example file names.  We'll add the ability to
 > customise these names in order to allow the creation of several, different slide shows.
 
@@ -120,7 +172,6 @@ Based on what we've established earlier, here's the possible flow of the program
 
 ![flow chart](./images/dynawall_flow.png)
 
----
 
 
 [^1]: Why _transition-duration_ when the default is _no transition_?  Well, my dear friend.  The user may choose to _use transitions_ (i.e. passing the `--with-transition` flag (no, this is not a real flag (maybe)))) without passing a value for the transition duration.  Defaults are important!
@@ -131,6 +182,5 @@ Based on what we've established earlier, here's the possible flow of the program
 
 [^4]: Command line arguments may be part of a first approach.  A later version can replace thosewith a small TUI/CLI selection-based settings (or we can keep both).
 
----
 
 Made with 💜 by humans.
