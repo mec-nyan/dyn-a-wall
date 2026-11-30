@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpaper SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+	<!-- <wallpapers> can contain several <wallpaper> entries. -->
+	<wallpaper deleted="false">
+		<name>Dynawall</name>
+		<filename>/home/me/.local/share/backgrounds/dynawall/dynawall_slide_show.xml</filename>
+		<options>zoom</options>
+		<pcolor>#ffffff</pcolor>
+		<scolor>#000000</scolor>
+	</wallpaper>
+</wallpapers>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<background>
+	<starttime>
+		<year>2001</year>
+		<month>01</month>
+		<day>01</day>
+		<hour>00</hour>
+		<minute>00</minute>
+		<second>00</second>
+	</starttime>
+
+	<static>
+		<duration>600.0</duration>
+		<file>/home/me/images/img1.png</file>
+	</static>
+
+	<transition>
+		<duration>1.0</duration>
+		<from>/home/me/images/img1.png</from>
+		<to>/home/me/images/img2.png</to>
+	</transition>
+
+	<static>
+		<duration>600.0</duration>
+		<file>/home/me/images/img2.png</file>
+	</static>
+
+	<transition>
+		<duration>1.0</duration>
+		<from>/home/me/images/img2.png</from>
+		<to>/home/me/images/img1.png</to>
+	</transition>
+
+</background>
