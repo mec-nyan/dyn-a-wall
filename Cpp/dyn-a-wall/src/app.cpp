@@ -197,7 +197,18 @@ namespace app
 
 	auto make_wallpaper( const std::string& path ) -> std::string
 	{
-		throw Error::not_implemented;
+		return std::format( R"(<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+    <wallpaper deleted="false">
+        <name>my awesome wallpaper timed</name>
+        <filename>{}</filename>
+        <options>zoom</options>
+        <pcolor>#ffffff</pcolor>
+        <scolor>#000000</scolor>
+    </wallpaper>
+</wallpapers>)",
+		                    path );
 	}
 
 }  // namespace app

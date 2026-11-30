@@ -16,7 +16,7 @@ TEST_CASE( "Make wallpaper XML content.", "[app]" )
 {
 	std::string path{ "/path/to/my/wallpaper.xml" };
 
-	std::string expected{ std::format( R"(<?xml version="1.0"?>
+	std::string expected{ std::format( R"(<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <wallpapers>
     <wallpaper deleted="false">
