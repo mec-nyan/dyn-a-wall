@@ -89,12 +89,9 @@ namespace app
 		// Parse command line arguments.
 		// Set program options.
 		options::Options opts;
-		if ( const auto o = get_cli_opts( argc, argv ); o.has_value() )
-		{
+		if ( const auto o = get_cli_opts( argc, argv ); o.has_value() ) {
 			opts = *o;
-		}
-		else
-		{
+		} else {
 			std::println( "Error: {}", o.error() );
 			return 1;
 		}
@@ -102,33 +99,27 @@ namespace app
 
 		// Check pre-condition: images exist.
 		// Make images list.
-		std::vector<std::string_view> images{};
-		if ( const auto img = get_images( opts.img_dir() ); img.has_value() )
-		{
+		std::vector<std::string_view> images {};
+		if ( const auto img = get_images( opts.img_dir() ); img.has_value() ) {
 			images = img.value();
-		}
-		else
-		{
+		} else {
 			std::println( "No images found in {}.", opts.img_dir() );
 			return 1;
 		}
 
 
 		// Make paths and file names.
-		std::string install_dir{};
-		if ( const auto id = get_install_dir( opts.install() ); id.has_value() )
-		{
+		std::string install_dir {};
+		if ( const auto id = get_install_dir( opts.install() ); id.has_value() ) {
 			install_dir = id.value();
-		}
-		else
-		{
+		} else {
 			std::println( "Error: {}", id.error() );
 			return 1;
 		}
 
-		auto wallpaper_dir_name{ get_wallpaper_dir_name( install_dir ) };
+		auto wallpaper_dir_name { get_wallpaper_dir_name( install_dir ) };
 
-		auto properties_dir_name{ get_properties_dir_name( install_dir ) };
+		auto properties_dir_name { get_properties_dir_name( install_dir ) };
 
 
 		// Check pre-conditions: wallpaper directory, wallpaper, slide show.  Overwrite?
@@ -204,8 +195,7 @@ namespace app
 	</starttime>)";
 
 
-		for ( auto img : images )
-		{
+		for ( auto img : images ) {
 			content += std::format( R"(
 
 	<static>
@@ -214,11 +204,9 @@ namespace app
 	</static>)",
 			                        opts.duration(), img );
 
-			if ( opts.transition() )
-			{
-				std::string_view next = { [ & ]() {
-					if ( img == images.back() )
-					{
+			if ( opts.transition() ) {
+				std::string_view next = { [&]() {
+					if ( img == images.back() ) {
 						return images.front();
 					}
 					auto next = std::ranges::find( images, img );
@@ -240,7 +228,7 @@ namespace app
 		content += "\n</background>\n";
 
 		return content;
-	}  // namespace app
+	}   // namespace app
 
 	auto make_wallpaper( const std::string& path ) -> std::string
 	{
@@ -257,5 +245,4 @@ namespace app
 </wallpapers>)",
 		                    path );
 	}
-
-}  // namespace app
+}   // namespace app

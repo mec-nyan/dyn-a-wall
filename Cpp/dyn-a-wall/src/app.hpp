@@ -46,5 +46,4 @@ namespace app
 
 	// The next function should not fail.
 	auto make_wallpaper( const std::string& path ) -> std::string;
-
-}  // namespace app
+}   // namespace app

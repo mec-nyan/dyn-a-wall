@@ -101,7 +101,7 @@ namespace options
 		return _transition_duration;
 	}
 
-	auto operator <<( std::ostream& os, const Options& opts ) -> std::ostream&
+	auto operator<<( std::ostream& os, const Options& opts ) -> std::ostream&
 	{
 		return os << "Options:" << "\n- Name: " << opts.name()
 		          << "\n- Images directory: " << opts.img_dir() << "\n- Install: " << std::boolalpha
@@ -112,5 +112,4 @@ namespace options
 		          << "\n- Transition: " << opts.transition()
 		          << "\n- Transition duration: " << opts.transition_duration() << "\n";
 	}
-
-}  // namespace options
+}   // namespace options

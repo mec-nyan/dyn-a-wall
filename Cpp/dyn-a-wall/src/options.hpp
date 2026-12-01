@@ -5,20 +5,15 @@
 
 namespace options
 {
-
 	// The necessary options to create a dynamic wallpaper.  Every option has a valid default value.
 	class Options
 	{
-	  public:
+	public:
 		// Empty constructor with default options.  Since every option is, well, "optional" (hence
 		// the name ...) I've provided chaining methods instead of lots of overloaded constructors.
-		Options()
-		{
-		}
+		Options() {}
 
-		~Options()
-		{
-		}
+		~Options() {}
 
 		auto with_name( std::string name ) -> Options&;
 		auto with_img_dir( std::string img_dir ) -> Options&;
@@ -40,27 +35,26 @@ namespace options
 		auto duration() const -> unsigned;
 		auto transition_duration() const -> unsigned;
 
-	  private:
+	private:
 		// Wallpaper name.
-		std::string _name{ "dynawall" };
+		std::string _name { "dynawall" };
 		// Images directory.
-		std::string _img_dir{ "." };
+		std::string _img_dir { "." };
 		// Install the wallpaper or create it locally for later use.
-		bool _install{ false };
+		bool        _install { false };
 		// Copy the images to the wallpaper directory?
-		bool _copy{ false };
+		bool        _copy { false };
 		// Search recursively for images in the given directory?
-		bool _recursive_search{ false };
+		bool        _recursive_search { false };
 		// Apply transitions between images?
-		bool _with_transition{ false };
+		bool        _with_transition { false };
 		// Overwrite if the wallpaper already exists?
-		bool _overwrite{ false };
+		bool        _overwrite { false };
 		// Duration of each image.
-		unsigned _duration{ 300 };
+		unsigned    _duration { 300 };
 		// Duration of the transition
-		unsigned _transition_duration{ 2 };
+		unsigned    _transition_duration { 2 };
 	};
 
-	auto operator <<( std::ostream& os, const Options& opts ) -> std::ostream&;
-
-}  // namespace options
+	auto operator<<( std::ostream& os, const Options& opts ) -> std::ostream&;
+}   // namespace options
