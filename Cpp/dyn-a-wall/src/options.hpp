@@ -1,4 +1,5 @@
 #pragma once
+
 #include <expected>
 #include <ostream>
 #include <string>

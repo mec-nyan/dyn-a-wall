@@ -1,8 +1,10 @@
 // File operations for dynawall.
-
+#pragma once
 
 #include <filesystem>
 #include <vector>
+
+
 namespace files
 {
 	class FileOps

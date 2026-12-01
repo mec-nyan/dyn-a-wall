@@ -1,5 +1,6 @@
 //
 // Temporary error(s) for development.
+#pragma once
 
 #include <string>
 #include <vector>
