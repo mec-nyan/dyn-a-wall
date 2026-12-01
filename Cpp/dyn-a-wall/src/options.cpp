@@ -1,18 +1,23 @@
 #include "options.hpp"
 #include "errors.hpp"
-
-using namespace errors;
+#include <string>
+#include <unordered_map>
+#include <variant>
 
 
 namespace options
 {
-	auto Options::name( std::string name ) -> Options&
+	using namespace errors;
+	using namespace std;
+
+
+	auto Options::name( string name ) -> Options&
 	{
 		_name = name;
 		return *this;
 	}
 
-	auto Options::img_dir( std::string img_dir ) -> Options&
+	auto Options::img_dir( string img_dir ) -> Options&
 	{
 		_img_dir = img_dir;
 		return *this;
@@ -60,12 +65,12 @@ namespace options
 		return *this;
 	}
 
-	auto Options::name() const -> std::string
+	auto Options::name() const -> string
 	{
 		return _name;
 	}
 
-	auto Options::img_dir() const -> std::string
+	auto Options::img_dir() const -> string
 	{
 		return _img_dir;
 	}
@@ -105,15 +110,163 @@ namespace options
 		return _transition_duration;
 	}
 
-	auto get_cli_opts( int argc, char* argv[] ) -> std::expected<Options, std::string>
+	enum class AcceptedOptions
 	{
-		throw Error::Not_implemented;
+		none,
+		name,
+		img_dir,
+		duration,
+		transition_duration,
+	};
+
+	enum class AcceptedFlags
+	{
+		install,
+		copy,
+		recursive_search,
+		transition,
+		overwrite,
+
+	};
+
+	unordered_map<string_view, variant<AcceptedFlags, AcceptedOptions>> cli_opts {
+		{"--name",           AcceptedOptions::name               },
+		{"-n",               AcceptedOptions::name               },
+
+		{"--folder",         AcceptedOptions::img_dir            },
+		{"-f",               AcceptedOptions::img_dir            },
+
+		{"--duration",       AcceptedOptions::duration           },
+		{"-d",               AcceptedOptions::duration           },
+
+		{"--trans-duration", AcceptedOptions::transition_duration},
+		{"-td",              AcceptedOptions::transition_duration},
+
+		{"--install",        AcceptedFlags::install              },
+		{"-i",               AcceptedFlags::install              },
+
+		{"--copy",           AcceptedFlags::copy                 },
+		{"-c",               AcceptedFlags::copy                 },
+
+		{"--recursive",      AcceptedFlags::recursive_search     },
+		{"-r",               AcceptedFlags::recursive_search     },
+
+		{"--overwrite",      AcceptedFlags::overwrite            },
+		{"-o",               AcceptedFlags::overwrite            },
+	};
+
+	// Parse command line arguments, if any.
+	// Options (--option value) should have a valid value.
+	// Flags (--flag) should be followed by another flag, option or nothing.
+	// Repeated flags are silently discarded.  There are no contradictory flags.
+	// Repeated options are errors: options should only be set once.
+	auto get_cli_opts( int argc, char* argv[] ) -> expected<Options, string>
+	{
+		// With default values.
+		Options opts;
+
+		// This options can be set only once.
+		auto name { false };
+		auto directory { false };
+		auto duration { false };
+		auto transition_duration { false };
+
+		vector<string_view> args( argv + 1, argv + argc );
+		string              value;
+		auto                next_as { AcceptedOptions::none };
+
+		for ( const auto arg : args ) {
+			if ( next_as != AcceptedOptions::none ) {
+				// TODO: Validate "arg".
+				switch ( next_as ) {
+					case AcceptedOptions::name:
+						if ( name ) {
+							throw Error::Option_already_set;
+						}
+						// NOTE: Should .name(...) receive a string_view instead?
+						opts.name( arg.data() );
+						name = true;
+						break;
+
+					case AcceptedOptions::img_dir:
+						if ( directory ) {
+							throw Error::Option_already_set;
+						}
+						// NOTE: Should .img_dir(...) receive a string_view instead?
+						opts.img_dir( arg.data() );
+						directory = true;
+						break;
+
+					case AcceptedOptions::duration:
+						if ( duration ) {
+							throw Error::Option_already_set;
+						}
+						try {
+							auto value { stoi( arg.data() ) };
+							opts.duration( value );
+							duration = true;
+						}
+						catch ( invalid_argument e ) {
+							throw Error::Invalid_argument;
+						}
+						catch ( out_of_range e ) {
+							throw Error::That_number_is_too_big;
+						}
+						break;
+
+					case AcceptedOptions::transition_duration:
+						if ( transition_duration ) {
+							throw Error::Option_already_set;
+						}
+						try {
+							auto value { stoi( arg.data() ) };
+							opts.transition_duration( value );
+							transition_duration = true;
+						}
+						catch ( invalid_argument e ) {
+							throw Error::Invalid_argument;
+						}
+						catch ( out_of_range e ) {
+							throw Error::That_number_is_too_big;
+						}
+						break;
+
+					default:
+						break;
+				}
+			} else if ( cli_opts.contains( arg ) ) {
+				auto current( cli_opts.at( arg ) );
+
+				if ( holds_alternative<AcceptedFlags>( current ) ) {
+					auto flag { get<AcceptedFlags>( current ) };
+					switch ( flag ) {
+						case AcceptedFlags::install:
+							opts.install( true );
+						case AcceptedFlags::copy:
+							opts.copy( true );
+						case AcceptedFlags::recursive_search:
+							opts.recursive_search( true );
+						case AcceptedFlags::transition:
+							opts.transition( true );
+						case AcceptedFlags::overwrite:
+							opts.overwrite( true );
+					}
+				} else {
+					next_as = get<AcceptedOptions>( current );
+				}
+			} else {
+				// TODO: Add specific error "Invalid argument/flag".
+				throw Error::Invalid_argument;
+			}
+		}
+
+		return opts;
 	}
 
-	auto operator<<( std::ostream& os, const Options& opts ) -> std::ostream&
+	auto operator<<( ostream& os, const Options& opts ) -> ostream&
 	{
 		return os << "Options:" << "\n- Name: " << opts.name()
-		          << "\n- Images directory: " << opts.img_dir() << "\n- Install: " << std::boolalpha
+		          << "\n- Images directory: " << opts.img_dir() << "\n- Install: " << boolalpha
 		          << opts.install() << "\n- Copy: " << opts.copy()
 		          << "\n- Recursive: " << opts.recursive_search()
 		          << "\n- Overwrite: " << opts.overwrite()
