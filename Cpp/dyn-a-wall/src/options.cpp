@@ -181,7 +181,7 @@ namespace options
 				switch ( next_as ) {
 					case AcceptedOptions::name:
 						if ( name ) {
-							throw Error::Option_already_set;
+							return unexpected( "You can't set the same option twice! (name)" );
 						}
 						// NOTE: Should .name(...) receive a string_view instead?
 						opts.name( arg.data() );
@@ -190,7 +190,7 @@ namespace options
 
 					case AcceptedOptions::img_dir:
 						if ( directory ) {
-							throw Error::Option_already_set;
+							return unexpected( "You can't set the same option twice! (directory)" );
 						}
 						// NOTE: Should .img_dir(...) receive a string_view instead?
 						opts.img_dir( arg.data() );
@@ -199,7 +199,7 @@ namespace options
 
 					case AcceptedOptions::duration:
 						if ( duration ) {
-							throw Error::Option_already_set;
+							return unexpected( "You can't set the same option twice! (duration)" );
 						}
 						try {
 							auto value { stoi( arg.data() ) };
@@ -216,7 +216,8 @@ namespace options
 
 					case AcceptedOptions::transition_duration:
 						if ( transition_duration ) {
-							throw Error::Option_already_set;
+							return unexpected(
+								"You can't set the same option twice! (transition-duration)" );
 						}
 						try {
 							auto value { stoi( arg.data() ) };
@@ -224,10 +225,11 @@ namespace options
 							transition_duration = true;
 						}
 						catch ( invalid_argument e ) {
-							throw Error::Invalid_argument;
+							return unexpected(
+								format( "Invalid transition duration: {}", arg.data() ) );
 						}
 						catch ( out_of_range e ) {
-							throw Error::That_number_is_too_big;
+							return unexpected( "That number seems to be too big!" );
 						}
 						break;
 
@@ -255,8 +257,7 @@ namespace options
 					next_as = get<AcceptedOptions>( current );
 				}
 			} else {
-				// TODO: Add specific error "Invalid argument/flag".
-				throw Error::Invalid_argument;
+				return unexpected( format( "Invalid argument: {}", arg.data() ) );
 			}
 		}
 
