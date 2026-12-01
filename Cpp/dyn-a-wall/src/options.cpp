@@ -1,56 +1,60 @@
 #include "options.hpp"
+#include "errors.hpp"
+
+using namespace errors;
+
 
 namespace options
 {
-	auto Options::with_name( std::string name ) -> Options&
+	auto Options::name( std::string name ) -> Options&
 	{
 		_name = name;
 		return *this;
 	}
 
-	auto Options::with_img_dir( std::string img_dir ) -> Options&
+	auto Options::img_dir( std::string img_dir ) -> Options&
 	{
 		_img_dir = img_dir;
 		return *this;
 	}
 
-	auto Options::with_install( bool install ) -> Options&
+	auto Options::install( bool install ) -> Options&
 	{
 		_install = install;
 		return *this;
 	}
 
-	auto Options::with_copy( bool copy ) -> Options&
+	auto Options::copy( bool copy ) -> Options&
 	{
 		_copy = copy;
 		return *this;
 	}
 
-	auto Options::with_recursive_search( bool recursive ) -> Options&
+	auto Options::recursive_search( bool recursive ) -> Options&
 	{
 		_recursive_search = recursive;
 		return *this;
 	}
 
-	auto Options::with_transition( bool with_transition ) -> Options&
+	auto Options::transition( bool transition ) -> Options&
 	{
-		_with_transition = with_transition;
+		_transition = transition;
 		return *this;
 	}
 
-	auto Options::with_overwrite( bool overwrite ) -> Options&
+	auto Options::overwrite( bool overwrite ) -> Options&
 	{
 		_overwrite = overwrite;
 		return *this;
 	}
 
-	auto Options::with_duration( unsigned duration ) -> Options&
+	auto Options::duration( unsigned duration ) -> Options&
 	{
 		_duration = duration;
 		return *this;
 	}
 
-	auto Options::with_transition_duration( unsigned transition_duration ) -> Options&
+	auto Options::transition_duration( unsigned transition_duration ) -> Options&
 	{
 		_transition_duration = transition_duration;
 		return *this;
@@ -83,7 +87,7 @@ namespace options
 
 	auto Options::transition() const -> bool
 	{
-		return _with_transition;
+		return _transition;
 	}
 
 	auto Options::overwrite() const -> bool
@@ -99,6 +103,11 @@ namespace options
 	auto Options::transition_duration() const -> unsigned
 	{
 		return _transition_duration;
+	}
+
+	auto get_cli_opts( int argc, char* argv[] ) -> std::expected<Options, std::string>
+	{
+		throw Error::Not_implemented;
 	}
 
 	auto operator<<( std::ostream& os, const Options& opts ) -> std::ostream&

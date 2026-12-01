@@ -76,10 +76,12 @@ Flow:
 */
 
 #include "app.hpp"
+#include "errors.hpp"
 #include <algorithm>
 #include <print>
 
 using namespace std::literals::string_literals;
+using namespace errors;
 
 namespace app
 {
@@ -89,7 +91,7 @@ namespace app
 		// Parse command line arguments.
 		// Set program options.
 		options::Options opts;
-		if ( const auto o = get_cli_opts( argc, argv ); o.has_value() ) {
+		if ( const auto o = options::get_cli_opts( argc, argv ); o.has_value() ) {
 			opts = *o;
 		} else {
 			std::println( "Error: {}", o.error() );
@@ -146,39 +148,34 @@ namespace app
 		return 0;
 	}
 
-	auto get_cli_opts( int argc, char* argv[] ) -> std::expected<options::Options, std::string>
-	{
-		throw Error::not_implemented;
-	}
-
 	auto get_images( std::string_view path ) -> std::optional<std::vector<std::string_view>>
 	{
-		throw Error::not_implemented;
+		throw Error::Not_implemented;
 	}
 
 	auto get_install_dir( bool install ) -> std::expected<std::string, std::string>
 	{
-		throw Error::not_implemented;
+		throw Error::Not_implemented;
 	}
 
 	auto get_wallpaper_dir_name( std::string base ) -> std::string
 	{
-		throw Error::not_implemented;
+		throw Error::Not_implemented;
 	}
 
 	auto get_properties_dir_name( std::string base ) -> std::string
 	{
-		throw Error::not_implemented;
+		throw Error::Not_implemented;
 	}
 
 	auto make_properties_dir( std::filesystem::path dir )
 	{
-		throw Error::not_implemented;
+		throw Error::Not_implemented;
 	}
 
 	auto make_wallpaper_dir( std::filesystem::path dir, bool install )
 	{
-		throw Error::not_implemented;
+		throw Error::Not_implemented;
 	}
 
 	auto make_slide_show( const std::vector<std::string_view>& images, options::Options opts )
