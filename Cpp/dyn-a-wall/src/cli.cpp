@@ -34,6 +34,8 @@ namespace cli
 
 		get_opt_img_dir( opts );
 
+		get_opt_install( opts );
+
 		return 1;
 	}
 
@@ -98,7 +100,41 @@ namespace cli
 		println( "-> images folder set to \"{}\"", opts.img_dir() );
 	}
 
-	auto get_opt_install( Options& opts ) -> void {}
+	// TODO: I think we can generalise these functions getting "yes or no" answers ...
+	auto get_opt_install( Options& opts ) -> void
+	{
+		string answer;
+		while ( true ) {
+			print( "Install the wallpaper? " );
+
+			answer.clear();
+			getline( cin, answer );
+
+			// Make it lowercase.
+			transform( answer.begin(), answer.end(), answer.begin(),
+			           []( unsigned char c ) { return tolower( c ); } );
+
+			auto is_a_yes = []( string_view s ) {
+				return s == "y" or s == "yes" or s == "definitely" or s == "sure";
+			};
+
+			auto is_a_no = []( string_view s ) {
+				return s == "n" or s == "no" or s == "nop" or s == "no way jose";
+			};
+
+			if ( is_a_yes( answer ) ) {
+				opts.install( true );
+				break;
+			} else if ( is_a_no( answer ) ) {
+				// Default is already false.
+				break;
+			} else {
+				println( "Try again ..." );
+			}
+		}
+
+		println( "-> install: {}", opts.install() ? "yes" : "no" );
+	}
 
 	auto get_opt_copy( Options& opts ) -> void {}
 
