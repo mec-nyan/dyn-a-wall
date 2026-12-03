@@ -32,6 +32,7 @@ namespace cli
 		// TODO: Implement some validation on each stage ...
 		get_opt_name( opts );
 
+		get_opt_img_dir( opts );
 
 		return 1;
 	}
@@ -70,7 +71,32 @@ namespace cli
 		println( "-> name set to \"{}\"", opts.name() );
 	}
 
-	auto get_opt_img_dir( Options& opts ) -> void {}
+	auto get_opt_img_dir( Options& opts ) -> void
+	{
+		string answer;
+		while ( true ) {
+
+			// Set the images directory.
+			print( "And you say the images can be found on (default is \"{}\"): ", opts.img_dir() );
+
+			answer.clear();
+			getline( cin, answer );
+
+			// Use default directory.
+			if ( answer == "" ) {
+				break;
+			}
+
+			// TODO: Should we check for a valid path?
+			// Maybe not, it will fail when trying to open the directory.
+			// We can signal the error there.
+
+			opts.img_dir( answer );
+			break;
+		}
+
+		println( "-> images folder set to \"{}\"", opts.img_dir() );
+	}
 
 	auto get_opt_install( Options& opts ) -> void {}
 
