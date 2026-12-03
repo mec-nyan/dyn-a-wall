@@ -6,10 +6,22 @@
 
 namespace cli
 {
+	using namespace std;
+	using namespace options;
+
+	// Private functions (not defined in the header file).
+	auto get_opt_name( Options& ) -> void;
+	auto get_opt_img_dir( Options& opts ) -> void;
+	auto get_opt_install( Options& opts ) -> void;
+	auto get_opt_copy( Options& opts ) -> void;
+	auto get_opt_recursive_search( Options& opts ) -> void;
+	auto get_opt_transition( Options& opts ) -> void;
+	auto get_opt_overwrite( Options& opts ) -> void;
+	auto get_opt_duration( Options& opts ) -> void;
+	auto get_opt_transition_duration( Options& opts ) -> void;
+
 	auto run() -> int
 	{
-		using namespace std;
-		using namespace options;
 
 		// Basic CLI mode without too much control on the terminal.
 		// TODO: Use termios/notcurses or something to provide a better CLI experience.
@@ -17,32 +29,60 @@ namespace cli
 		// Options is default constructed with default, usable values.
 		Options opts;
 
-		// Set wallpaper name.
-		print( "Wallpaper name (default is \"{}\"): ", opts.name() );
-
-		string answer;
-		getline( cin, answer );
-
-		if ( answer != "" ) {
-			opts.name( answer );
-		}
-
-		println( "-> name set to \"{}\"", opts.name() );
-
-		// Set images directory.
-		answer.clear();
-
-		print( "Images directory (default is \"{}\"): ", opts.img_dir() );
-
-		getline( cin, answer );
-
-		if ( answer != "" ) {
-			opts.img_dir( answer );
-		}
-
-		println( "-> images directory is \"{}\"", opts.img_dir() );
+		// TODO: Implement some validation on each stage ...
+		get_opt_name( opts );
 
 
 		return 1;
 	}
+
+	auto is_a_valid_name( string_view name ) -> bool
+	{
+		// TODO: Implement validation (if needed).
+		return name != "some sh*tty name";
+	}
+
+	auto get_opt_name( Options& opts ) -> void
+	{
+		string answer;
+		while ( true ) {
+
+			// Set wallpaper name.
+			print( "Wallpaper name (default is \"{}\"): ", opts.name() );
+
+			answer.clear();
+			getline( cin, answer );
+
+			// Use default name.
+			if ( answer == "" ) {
+				break;
+			}
+
+			if ( not is_a_valid_name( answer ) ) {
+				println( "Try again ..." );
+				continue;
+			}
+
+			opts.name( answer );
+			break;
+		}
+
+		println( "-> name set to \"{}\"", opts.name() );
+	}
+
+	auto get_opt_img_dir( Options& opts ) -> void {}
+
+	auto get_opt_install( Options& opts ) -> void {}
+
+	auto get_opt_copy( Options& opts ) -> void {}
+
+	auto get_opt_recursive_search( Options& opts ) -> void {}
+
+	auto get_opt_transition( Options& opts ) -> void {}
+
+	auto get_opt_overwrite( Options& opts ) -> void {}
+
+	auto get_opt_duration( Options& opts ) -> void {}
+
+	auto get_opt_transition_duration( Options& opts ) -> void {}
 }   // namespace cli
