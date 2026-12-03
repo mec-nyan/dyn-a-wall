@@ -12,7 +12,6 @@ namespace options
 	class Options
 	{
 	private:
-		bool        _cli { false };
 		std::string _name { "dynawall" };
 		std::string _img_dir { "." };
 		bool        _install { false };
@@ -32,7 +31,6 @@ namespace options
 
 		// TODO: Do we really need to return a reference?  Actually we're not 'building' the
 		// object.
-		auto cli( bool cli ) -> Options&;
 		auto name( std::string name ) -> Options&;
 		auto img_dir( std::string img_dir ) -> Options&;
 		auto install( bool install ) -> Options&;
@@ -43,7 +41,6 @@ namespace options
 		auto duration( unsigned duration ) -> Options&;
 		auto transition_duration( unsigned transition_duration ) -> Options&;
 
-		auto cli() const -> bool;
 		auto name() const -> std::string;
 		auto img_dir() const -> std::string;
 		auto install() const -> bool;
