@@ -76,6 +76,7 @@ Flow:
 */
 
 #include "app.hpp"
+#include "cli.hpp"
 #include "errors.hpp"
 #include <algorithm>
 #include <print>
@@ -88,19 +89,17 @@ namespace app
 	// Let's try to do some compile driven development, with a more functional approach.
 	auto run( int argc, char* argv[] ) -> int
 	{
-		// Parse command line arguments.
-		// Set program options.
+		if ( argc == 1 ) {
+			return cli::run();
+		}
+
 		options::Options opts;
+
 		if ( const auto o = options::get_cli_opts( argc, argv ); o.has_value() ) {
 			opts = *o;
 		} else {
 			std::println( "Error: {}", o.error() );
 			return 1;
-		}
-
-		if ( opts.cli() ) {
-			std::println( "CLI mode is not ready yet ..." );
-			return 0;
 		}
 
 

@@ -12,6 +12,7 @@ target_sources(dynawall
 	PRIVATE
 		src/files.cpp
 		src/options.cpp
+		src/cli.cpp
 		src/app.cpp
 		src/main.cpp
 )
@@ -25,6 +26,7 @@ target_sources(tests
 		tests/test_app.cpp
 		src/files.cpp
 		src/options.cpp
+		src/cli.cpp
 		src/app.cpp
 )
 
