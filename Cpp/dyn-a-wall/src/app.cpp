@@ -98,6 +98,11 @@ namespace app
 			return 1;
 		}
 
+		if ( opts.cli() ) {
+			std::println( "CLI mode is not ready yet ..." );
+			return 0;
+		}
+
 
 		// Check pre-condition: images exist.
 		// Make images list.

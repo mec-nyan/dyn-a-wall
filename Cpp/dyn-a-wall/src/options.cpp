@@ -10,6 +10,11 @@ namespace options
 	using namespace errors;
 	using namespace std;
 
+	auto Options::cli( bool cli ) -> Options&
+	{
+		_cli = cli;
+		return *this;
+	}
 
 	auto Options::name( string name ) -> Options&
 	{
@@ -63,6 +68,11 @@ namespace options
 	{
 		_transition_duration = transition_duration;
 		return *this;
+	}
+
+	auto Options::cli() const -> bool
+	{
+		return _cli;
 	}
 
 	auto Options::name() const -> string
@@ -121,12 +131,12 @@ namespace options
 
 	enum class AcceptedFlags
 	{
+		cli,
 		install,
 		copy,
 		recursive_search,
 		transition,
 		overwrite,
-
 	};
 
 	unordered_map<string_view, variant<AcceptedFlags, AcceptedOptions>> cli_opts {
@@ -153,6 +163,8 @@ namespace options
 
 		{"--overwrite",      AcceptedFlags::overwrite            },
 		{"-o",               AcceptedFlags::overwrite            },
+
+		{"--cli",            AcceptedFlags::cli                  },
 	};
 
 	// Parse command line arguments, if any.
@@ -252,6 +264,8 @@ namespace options
 							opts.transition( true );
 						case AcceptedFlags::overwrite:
 							opts.overwrite( true );
+						case AcceptedFlags::cli:
+							opts.cli( true );
 					}
 				} else {
 					next_as = get<AcceptedOptions>( current );

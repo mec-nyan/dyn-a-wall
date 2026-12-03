@@ -5,8 +5,8 @@
 
 TEST_CASE( "App::run returns zero (0).", "[app::App]" )
 {
-	int   argc{ 1 };
-	char* argv[ 1 ] = { const_cast<char*>( "./dynawall" ) };
+	int   argc { 1 };
+	char* argv[1] = { const_cast<char*>( "./dynawall" ) };
 
 	REQUIRE( app::run( argc, argv ) == 0 );
 }
@@ -14,9 +14,9 @@ TEST_CASE( "App::run returns zero (0).", "[app::App]" )
 
 TEST_CASE( "Make wallpaper XML content.", "[app]" )
 {
-	std::string path{ "/path/to/my/wallpaper.xml" };
+	std::string path { "/path/to/my/wallpaper.xml" };
 
-	std::string expected{ std::format( R"(<?xml version="1.0" encoding="UTF-8"?>
+	std::string expected { std::format( R"(<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <wallpapers>
     <wallpaper deleted="false">
@@ -27,9 +27,9 @@ TEST_CASE( "Make wallpaper XML content.", "[app]" )
         <scolor>#000000</scolor>
     </wallpaper>
 </wallpapers>)",
-	                                   path ) };
+	                                    path ) };
 
-	std::string actual{ app::make_wallpaper( path ) };
+	std::string actual { app::make_wallpaper( path ) };
 
 	REQUIRE( actual == expected );
 }
@@ -37,15 +37,15 @@ TEST_CASE( "Make wallpaper XML content.", "[app]" )
 
 TEST_CASE( "Make slide show XML content (no transition).", "[app]" )
 {
-	std::vector<std::string_view> images{
+	std::vector<std::string_view> images {
 		"/dir/img1.png",
 		"/dir/img2.png",
 		"/dir/img3.png",
 	};
 
-	auto opts{ options::Options() };
+	auto opts { options::Options() };
 
-	std::string expected{ std::format( R"(<background>
+	std::string expected { std::format( R"(<background>
 	<starttime>
 		<year>2000</year>
 		<month>1</month>
@@ -71,10 +71,10 @@ TEST_CASE( "Make slide show XML content (no transition).", "[app]" )
 	</static>
 </background>
 )",
-	                                   opts.duration(), images.at( 0 ), images.at( 1 ),
-	                                   images.at( 2 ) ) };
+	                                    opts.duration(), images.at( 0 ), images.at( 1 ),
+	                                    images.at( 2 ) ) };
 
-	std::string actual{ app::make_slide_show( images, opts ) };
+	std::string actual { app::make_slide_show( images, opts ) };
 
 	REQUIRE( actual == expected );
 }
@@ -82,15 +82,15 @@ TEST_CASE( "Make slide show XML content (no transition).", "[app]" )
 
 TEST_CASE( "Make slide show XML content (with transition).", "[app]" )
 {
-	std::vector<std::string_view> images{
+	std::vector<std::string_view> images {
 		"/dir/img1.png",
 		"/dir/img2.png",
 		"/dir/img3.png",
 	};
 
-	auto opts{ options::Options().with_transition( true ).with_transition_duration( 10 ) };
+	auto opts { options::Options().transition( true ).transition_duration( 10 ) };
 
-	std::string expected{ std::format( R"(<background>
+	std::string expected { std::format( R"(<background>
 	<starttime>
 		<year>2000</year>
 		<month>1</month>
@@ -134,10 +134,10 @@ TEST_CASE( "Make slide show XML content (with transition).", "[app]" )
 	</transition>
 </background>
 )",
-	                                   opts.duration(), images.at( 0 ), images.at( 1 ),
-	                                   images.at( 2 ), opts.transition_duration() ) };
+	                                    opts.duration(), images.at( 0 ), images.at( 1 ),
+	                                    images.at( 2 ), opts.transition_duration() ) };
 
-	std::string actual{ app::make_slide_show( images, opts ) };
+	std::string actual { app::make_slide_show( images, opts ) };
 
 	REQUIRE( actual == expected );
 }
