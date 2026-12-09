@@ -1,0 +1,6 @@
+#include "../src/answer.h"
+
+int main( void )
+{
+	return answer() == 42 ? 0 : 1;
+}
