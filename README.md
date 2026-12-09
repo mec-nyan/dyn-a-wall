@@ -14,6 +14,12 @@ _If instead you'd like to check the **Zig** version, go [South](./Zig/dyn-a-wall
 
 _If you're more comfortable with the **Go** version, go [North](./Go/dyn-a-wall/)._
 
+_If you fancy the **C** programming language, maybe you should go [Southwest](./C/dyn-a-wall/)._
+
+...
+
+_If you want to know more about **cardinal points**, [here you
+go](https://en.wikipedia.org/wiki/Cardinal_direction)._
 
 >[!NOTE]
 > **AI Usage Disclosure:**
