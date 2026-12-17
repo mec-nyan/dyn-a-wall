@@ -118,7 +118,17 @@ func get_option_name(scanner *bufio.Scanner) string {
 }
 
 func get_option_directory(scanner *bufio.Scanner) string {
-	panic("Not implemented!")
+	fmt.Println("Where should we look for images?")
+	fmt.Print("(Default is current directory): ")
+
+	scanner.Scan()
+	img_dir := scanner.Text()
+
+	if img_dir == "" {
+		return default_directory
+	}
+
+	return img_dir
 }
 
 func get_option_image_duration(scanner *bufio.Scanner) int {
