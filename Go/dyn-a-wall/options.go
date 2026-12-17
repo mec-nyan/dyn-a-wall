@@ -61,6 +61,48 @@ func get_options() Options {
 	}
 }
 
+func get_options_interactively(opts Options) Options {
+	opts.name = get_option_name()
+	opts.images_directory = get_option_directory()
+	opts.image_duration = get_option_image_duration()
+	opts.transition = get_option_transition()
+	if opts.transition {
+		opts.transition_duration = get_option_transition_duration()
+	}
+	opts.copy = get_option_copy()
+	opts.install = get_option_install()
+
+	return opts
+}
+
+func get_option_name() string {
+	panic("Not implemented!")
+}
+
+func get_option_directory() string {
+	panic("Not implemented!")
+}
+
+func get_option_image_duration() int {
+	panic("Not implemented!")
+}
+
+func get_option_copy() bool {
+	panic("Not implemented!")
+}
+
+func get_option_install() bool {
+	panic("Not implemented!")
+}
+
+func get_option_transition() bool {
+	panic("Not implemented!")
+}
+
+func get_option_transition_duration() int {
+	panic("Not implemented!")
+}
+
 func print_options(options Options) {
 	fmt.Printf("Options:\n")
 	fmt.Printf("\t- Images directory   : %s\n", options.images_directory)
