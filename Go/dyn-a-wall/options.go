@@ -14,6 +14,7 @@ type Options struct {
 	overwrite           bool
 	transition          bool
 	transition_duration int
+	interactive         bool
 	debug               bool
 }
 
@@ -36,6 +37,8 @@ var (
 
 	transition_duration = flag.Int("transition-time", 2, "Transition duration in seconds.")
 
+	interactive = flag.Bool("interactive", false, "Run in interactive mode.")
+
 	debug = flag.Bool("debug", false, "Print options values.")
 )
 
@@ -53,6 +56,7 @@ func get_options() Options {
 		overwrite:           *overwrite,
 		transition:          *transition,
 		transition_duration: *transition_duration,
+		interactive:         *interactive,
 		debug:               *debug,
 	}
 }
