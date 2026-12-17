@@ -1,8 +1,24 @@
 package main
 
 import (
+	"bufio"
 	"flag"
 	"fmt"
+	"os"
+	"unicode"
+)
+
+const (
+	default_name                string = "dynawall"
+	default_directory           string = "."
+	default_duration            int    = 600
+	default_copy                bool   = false
+	default_install             bool   = false
+	default_overwrite           bool   = false
+	default_transition          bool   = false
+	default_transition_duration int    = 2
+	default_interactive         bool   = false
+	default_debug               bool   = false
 )
 
 type Options struct {
@@ -21,25 +37,27 @@ type Options struct {
 // Don't worry about the flag names, they're just temporary.  I'll provide a nice CLI to select the
 // options.
 var (
-	name = flag.String("name", "dynawall", "Wallpaper name.")
+	name = flag.String("name", default_name, "Wallpaper name.")
 
-	images_directory = flag.String("directory", ".", "Images directory.")
+	images_directory = flag.String("directory", default_directory, "Images directory.")
 
-	image_duration = flag.Int("time", 600, "Image duration in seconds.")
+	image_duration = flag.Int("time", default_duration, "Image duration in seconds.")
 
-	make_copies = flag.Bool("copy", false, "Copy images to slide show directory.")
+	make_copies = flag.Bool("copy", default_copy, "Copy images to slide show directory.")
 
-	install = flag.Bool("install", false, "Install the wallpaper.")
+	install = flag.Bool("install", default_install, "Install the wallpaper.")
 
-	overwrite = flag.Bool("overwrite", false, "Overwrite existing wallpaper with the same name.")
+	overwrite = flag.Bool("overwrite", default_overwrite,
+		"Overwrite existing wallpaper with the same name.")
 
-	transition = flag.Bool("transition", false, "Apply transitions between images.")
+	transition = flag.Bool("transition", default_transition, "Apply transitions between images.")
 
-	transition_duration = flag.Int("transition-time", 2, "Transition duration in seconds.")
+	transition_duration = flag.Int("transition-time", default_transition_duration,
+		"Transition duration in seconds.")
 
-	interactive = flag.Bool("interactive", false, "Run in interactive mode.")
+	interactive = flag.Bool("interactive", default_interactive, "Run in interactive mode.")
 
-	debug = flag.Bool("debug", false, "Print options values.")
+	debug = flag.Bool("debug", default_debug, "Print options values.")
 )
 
 func init() {
@@ -62,45 +80,76 @@ func get_options() Options {
 }
 
 func get_options_interactively(opts Options) Options {
-	opts.name = get_option_name()
-	opts.images_directory = get_option_directory()
-	opts.image_duration = get_option_image_duration()
-	opts.transition = get_option_transition()
+	scanner := bufio.NewScanner(os.Stdin)
+
+	opts.name = get_option_name(scanner)
+	opts.images_directory = get_option_directory(scanner)
+	opts.image_duration = get_option_image_duration(scanner)
+	opts.transition = get_option_transition(scanner)
 	if opts.transition {
-		opts.transition_duration = get_option_transition_duration()
+		opts.transition_duration = get_option_transition_duration(scanner)
 	}
-	opts.copy = get_option_copy()
-	opts.install = get_option_install()
+	opts.copy = get_option_copy(scanner)
+	opts.install = get_option_install(scanner)
 
 	return opts
 }
 
-func get_option_name() string {
+func get_option_name(scanner *bufio.Scanner) string {
+	fmt.Printf("Give this wallpaper a distinct name.\nLeave it blank to use the default (%s): ",
+		default_name)
+
+	var new_name string
+
+	for {
+		scanner.Scan()
+		new_name = scanner.Text()
+		if is_a_valid_name(new_name) {
+			break
+		}
+		fmt.Printf("== Sorry! \"%s\" is not a valid name.\nTry again: ", new_name)
+	}
+
+	if new_name == "" {
+		return default_name
+	}
+
+	return new_name
+}
+
+func get_option_directory(scanner *bufio.Scanner) string {
 	panic("Not implemented!")
 }
 
-func get_option_directory() string {
+func get_option_image_duration(scanner *bufio.Scanner) int {
 	panic("Not implemented!")
 }
 
-func get_option_image_duration() int {
+func get_option_copy(scanner *bufio.Scanner) bool {
 	panic("Not implemented!")
 }
 
-func get_option_copy() bool {
+func get_option_install(scanner *bufio.Scanner) bool {
 	panic("Not implemented!")
 }
 
-func get_option_install() bool {
+func get_option_transition(scanner *bufio.Scanner) bool {
 	panic("Not implemented!")
 }
 
-func get_option_transition() bool {
+func get_option_transition_duration(scanner *bufio.Scanner) int {
 	panic("Not implemented!")
 }
 
-func get_option_transition_duration() int {
-	panic("Not implemented!")
+func is_a_valid_name(name string) bool {
+	// TODO: Better validation, maybe ...
+	for _, r := range name {
+		// Accept Unicode letters, numbers, underscores and dashes.
+		if !(unicode.IsLetter(r) || unicode.IsNumber(r) || r == '_' || r == '-') {
+			return false
+		}
+	}
+	return true
 }
 
 func print_options(options Options) {
