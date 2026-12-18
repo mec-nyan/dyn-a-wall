@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"unicode"
 )
 
@@ -157,7 +158,25 @@ Examples:
 }
 
 func get_option_copy(scanner *bufio.Scanner) bool {
-	panic("Not implemented!")
+	msg := `Copy the images to the wallpaper directory?
+Select "no" or leave it blank to to load the images from their current path.
+(That option will break if you rename, move or delete any of them.)
+yes/no: `
+
+	fmt.Print(msg)
+
+	for {
+		scanner.Scan()
+		text := scanner.Text()
+		if text == "" {
+			return default_copy
+		}
+		copy, err := get_booleaan(text)
+		if err == nil {
+			return copy
+		}
+		fmt.Printf("== Sorry! I don't know what \"%s\" is.\nTry again: ", text)
+	}
 }
 
 func get_option_install(scanner *bufio.Scanner) bool {
@@ -169,7 +188,27 @@ func get_option_transition(scanner *bufio.Scanner) bool {
 }
 
 func get_option_transition_duration(scanner *bufio.Scanner) int {
-	panic("Not implemented!")
+	help := `How long should the transition last?
+You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
+Examples:
+    2h (two hours)
+    5m (five minutes)
+    300s (also five minutes, but in seconds)
+: `
+	fmt.Print(help)
+
+	for {
+		scanner.Scan()
+		text := scanner.Text()
+		if text == "" {
+			return default_duration
+		}
+		seconds, err := get_seconds(text)
+		if err == nil {
+			return seconds
+		}
+		fmt.Printf("== Sorry! \"%s\" is not a valid duration.\nTry again: ", text)
+	}
 }
 
 func is_a_valid_name(name string) bool {
@@ -210,6 +249,37 @@ func get_seconds(time string) (int, error) {
 	}
 
 	return seconds * multiplier, nil
+}
+
+func get_booleaan(text string) (bool, error) {
+	yes := map[string]bool{
+		"y":         true,
+		"yes":       true,
+		"yep":       true,
+		"t":         true,
+		"true":      true,
+		"certainly": true,
+	}
+	no := map[string]bool{
+		"n":           false,
+		"no":          false,
+		"nop":         false,
+		"f":           false,
+		"false":       false,
+		"no way jose": false,
+	}
+
+	text_lower := strings.ToLower(text)
+
+	if val, ok := yes[text_lower]; ok {
+		return val, nil
+	}
+
+	if val, ok := no[text_lower]; ok {
+		return val, nil
+	}
+
+	return false, fmt.Errorf("invalid boolean expression: %s", text)
 }
 
 func print_options(options Options) {
