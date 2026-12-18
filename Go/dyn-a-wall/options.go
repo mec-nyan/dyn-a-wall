@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strconv"
 	"unicode"
 )
 
@@ -132,7 +133,27 @@ func get_option_directory(scanner *bufio.Scanner) string {
 }
 
 func get_option_image_duration(scanner *bufio.Scanner) int {
-	panic("Not implemented!")
+	help := `How long should we wait between transitions?
+You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
+Examples:
+    2h (two hours)
+    5m (five minutes)
+    300s (also five minutes, but in seconds)
+: `
+	fmt.Print(help)
+
+	for {
+		scanner.Scan()
+		text := scanner.Text()
+		if text == "" {
+			return default_duration
+		}
+		seconds, err := get_seconds(text)
+		if err == nil {
+			return seconds
+		}
+		fmt.Printf("== Sorry! \"%s\" is not a valid duration.\nTry again: ", text)
+	}
 }
 
 func get_option_copy(scanner *bufio.Scanner) bool {
@@ -160,6 +181,35 @@ func is_a_valid_name(name string) bool {
 		}
 	}
 	return true
+}
+
+func get_seconds(time string) (int, error) {
+	// We accept digits (0-9) and a suffix (h, m, s) so we know we'll be using only those ASCII
+	// characters.
+
+	suffix := time[len(time)-1]
+
+	var multiplier int
+
+	switch suffix {
+	case 'h':
+		multiplier = 60 * 60
+	case 'm':
+		multiplier = 60
+	case 's':
+		multiplier = 1
+	default:
+		return 0, fmt.Errorf("Invalid suffix: %c", suffix)
+	}
+
+	time = time[:len(time)-1]
+	seconds, err := strconv.Atoi(time)
+
+	if err != nil {
+		return 0, err
+	}
+
+	return seconds * multiplier, nil
 }
 
 func print_options(options Options) {
