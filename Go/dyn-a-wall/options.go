@@ -180,7 +180,25 @@ yes/no: `
 }
 
 func get_option_install(scanner *bufio.Scanner) bool {
-	panic("Not implemented!")
+	msg := `Install the wallpaper?
+Otherwise create the files on the current directory and you can copy the files manually later.
+
+yes/no: `
+
+	fmt.Print(msg)
+
+	for {
+		scanner.Scan()
+		text := scanner.Text()
+		if text == "" {
+			return default_copy
+		}
+		copy, err := get_booleaan(text)
+		if err == nil {
+			return copy
+		}
+		fmt.Printf("== Sorry! I don't know what \"%s\" is.\nTry again: ", text)
+	}
 }
 
 func get_option_transition(scanner *bufio.Scanner) bool {
