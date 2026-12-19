@@ -82,10 +82,10 @@ func get_options() Options {
 }
 
 func get_options_interactively(opts Options) Options {
-	help := "Let's setup your dynamic wallpaper!\n" +
-		"\x1b[34mHint: \x1b[3;39mLeave it blank to accept a default value.\x1b[0m\n"
+	prompt := `Let's setup your dynamic wallpaper!
+[34mHint: [3;39mLeave it blank to accept a default value.[0m`
 
-	fmt.Println(help)
+	fmt.Println(prompt)
 
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -103,12 +103,8 @@ func get_options_interactively(opts Options) Options {
 }
 
 func get_option_name(scanner *bufio.Scanner) string {
-	prompt := fmt.Sprintf(`
-Give this wallpaper a distinct name.
 
-(default: %s): `, default_name)
-
-	fmt.Print(prompt)
+	prompt("Give this wallpaper a distinct name.", "", default_name)
 
 	var new_name string
 
@@ -129,12 +125,8 @@ Give this wallpaper a distinct name.
 }
 
 func get_option_directory(scanner *bufio.Scanner) string {
-	prompt := `
-Where should we look for images?
 
-(default: current directory): `
-
-	fmt.Print(prompt)
+	prompt("Where should we look for images?", "", "current directory")
 
 	scanner.Scan()
 	img_dir := scanner.Text()
@@ -147,17 +139,13 @@ Where should we look for images?
 }
 
 func get_option_image_duration(scanner *bufio.Scanner) int {
-	prompt := fmt.Sprintf(`
-How long should we wait between transitions?
-You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
+	prompt("How long should we wait between transitions?",
+
+		`You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
 Examples:
     2h (two hours)
     5m (five minutes)
-    300s (also five minutes, but in seconds)
-
-(default: %ds): `, default_duration)
-
-	fmt.Print(prompt)
+    300s (also five minutes, but in seconds)`, strconv.Itoa(default_duration))
 
 	for {
 		scanner.Scan()
@@ -174,14 +162,11 @@ Examples:
 }
 
 func get_option_copy(scanner *bufio.Scanner) bool {
-	prompt := `
-Copy the images to the wallpaper directory?
-Selecting "no" avoid unnecessary duplication of files, but if you later move or
-delete some images you will have to fix or remake the wallpaper.
-
-(default: don't copy): `
-
-	fmt.Print(prompt)
+	prompt(
+		"Copy the images to the wallpaper directory?",
+		`Selecting "no" avoid unnecessary duplication of files, but if you later move or
+delete some images you will have to fix or remake the wallpaper.`,
+		"don't copy")
 
 	for {
 		scanner.Scan()
@@ -198,15 +183,12 @@ delete some images you will have to fix or remake the wallpaper.
 }
 
 func get_option_install(scanner *bufio.Scanner) bool {
-	prompt := `
-Do you wish to install the wallpaper?
-If you choose to install the wallpaper (recommended), the files will be created
+	prompt(
+		"Do you wish to install the wallpaper?",
+		`If you choose to install the wallpaper (recommended), the files will be created
 in the installation directory directly.  Otherwise, we'll create a local copy in
-the current directory for later use.
-
-(default: don't install): `
-
-	fmt.Print(prompt)
+the current directory for later use.`,
+		"don't install")
 
 	for {
 		scanner.Scan()
@@ -223,12 +205,7 @@ the current directory for later use.
 }
 
 func get_option_transition(scanner *bufio.Scanner) bool {
-	prompt := `
-Apply a transition between images?
-
-(default: no): `
-
-	fmt.Print(prompt)
+	prompt("Apply a transition between images?", "", "no")
 
 	for {
 		scanner.Scan()
@@ -245,17 +222,14 @@ Apply a transition between images?
 }
 
 func get_option_transition_duration(scanner *bufio.Scanner) int {
-	prompt := fmt.Sprintf(`
-How long should the transition last?
-You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
+	prompt(
+		"How long should the transition last?",
+		`You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
 Examples:
     2h (two hours)
     5m (five minutes)
-    300s (also five minutes, but in seconds)
-
-(default: %ds): `, default_transition_duration)
-
-	fmt.Print(prompt)
+    300s (also five minutes, but in seconds)`,
+		strconv.Itoa(default_transition_duration))
 
 	for {
 		scanner.Scan()
@@ -309,6 +283,29 @@ func get_seconds(time string) (int, error) {
 	}
 
 	return seconds * multiplier, nil
+}
+
+// title and default_ are mandatory.  help is optional.
+func prompt(title, help, default_ string) {
+
+	if title == "" {
+		panic("'title' cannot be empty!")
+	}
+
+	if default_ == "" {
+		panic("A default value is required.")
+	}
+
+	if help != "" {
+		help = "\n" + help + "\n"
+	}
+
+	prompt := fmt.Sprintf(`
+• %s
+%s
+  (default: %s): `, title, help, default_)
+
+	fmt.Print(prompt)
 }
 
 func get_booleaan(text string) (bool, error) {
