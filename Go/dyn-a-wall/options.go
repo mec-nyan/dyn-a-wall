@@ -103,8 +103,12 @@ func get_options_interactively(opts Options) Options {
 }
 
 func get_option_name(scanner *bufio.Scanner) string {
-	fmt.Printf("Give this wallpaper a distinct name.\nLeave it blank to use the default (%s): ",
-		default_name)
+	prompt := fmt.Sprintf(`
+Give this wallpaper a distinct name.
+
+(default: %s): `, default_name)
+
+	fmt.Print(prompt)
 
 	var new_name string
 
@@ -125,8 +129,12 @@ func get_option_name(scanner *bufio.Scanner) string {
 }
 
 func get_option_directory(scanner *bufio.Scanner) string {
-	fmt.Println("Where should we look for images?")
-	fmt.Print("(Default is current directory): ")
+	prompt := `
+Where should we look for images?
+
+(default: current directory): `
+
+	fmt.Print(prompt)
 
 	scanner.Scan()
 	img_dir := scanner.Text()
@@ -139,14 +147,17 @@ func get_option_directory(scanner *bufio.Scanner) string {
 }
 
 func get_option_image_duration(scanner *bufio.Scanner) int {
-	help := `How long should we wait between transitions?
+	prompt := fmt.Sprintf(`
+How long should we wait between transitions?
 You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
 Examples:
     2h (two hours)
     5m (five minutes)
     300s (also five minutes, but in seconds)
-: `
-	fmt.Print(help)
+
+(default: %ds): `, default_duration)
+
+	fmt.Print(prompt)
 
 	for {
 		scanner.Scan()
@@ -163,12 +174,14 @@ Examples:
 }
 
 func get_option_copy(scanner *bufio.Scanner) bool {
-	msg := `Copy the images to the wallpaper directory?
-Select "no" or leave it blank to to load the images from their current path.
-(That option will break if you rename, move or delete any of them.)
-yes/no: `
+	prompt := `
+Copy the images to the wallpaper directory?
+Selecting "no" avoid unnecessary duplication of files, but if you later move or
+delete some images you will have to fix or remake the wallpaper.
 
-	fmt.Print(msg)
+(default: don't copy): `
+
+	fmt.Print(prompt)
 
 	for {
 		scanner.Scan()
@@ -185,12 +198,15 @@ yes/no: `
 }
 
 func get_option_install(scanner *bufio.Scanner) bool {
-	msg := `Install the wallpaper?
-Otherwise create the files on the current directory and you can copy the files manually later.
+	prompt := `
+Do you wish to install the wallpaper?
+If you choose to install the wallpaper (recommended), the files will be created
+in the installation directory directly.  Otherwise, we'll create a local copy in
+the current directory for later use.
 
-yes/no: `
+(default: don't install): `
 
-	fmt.Print(msg)
+	fmt.Print(prompt)
 
 	for {
 		scanner.Scan()
@@ -207,12 +223,12 @@ yes/no: `
 }
 
 func get_option_transition(scanner *bufio.Scanner) bool {
-	msg := `Apply a transition between images?
-Default behaviour is no transition.
+	prompt := `
+Apply a transition between images?
 
-yes/no: `
+(default: no): `
 
-	fmt.Print(msg)
+	fmt.Print(prompt)
 
 	for {
 		scanner.Scan()
@@ -229,14 +245,17 @@ yes/no: `
 }
 
 func get_option_transition_duration(scanner *bufio.Scanner) int {
-	help := `How long should the transition last?
+	prompt := fmt.Sprintf(`
+How long should the transition last?
 You can use hours, minutes or seconds by adding an 'h', 'm', or 's' suffix.
 Examples:
     2h (two hours)
     5m (five minutes)
     300s (also five minutes, but in seconds)
-: `
-	fmt.Print(help)
+
+(default: %ds): `, default_transition_duration)
+
+	fmt.Print(prompt)
 
 	for {
 		scanner.Scan()
