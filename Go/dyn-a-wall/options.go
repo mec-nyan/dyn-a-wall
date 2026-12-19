@@ -36,8 +36,9 @@ type Options struct {
 	debug               bool
 }
 
-// Don't worry about the flag names, they're just temporary.  I'll provide a nice CLI to select the
-// options.
+// Good flag/argument names are hard.  Short names are harder!
+// I prefer readability over "less typing".  The preferred way to use the program is through the
+// interactive CLI, but the tool can be used fully by passing zero or more arguments and/or flags.
 var (
 	name = flag.String("name", default_name, "Wallpaper name.")
 
@@ -57,15 +58,13 @@ var (
 	transition_duration = flag.Int("transition-time", default_transition_duration,
 		"Transition duration in seconds.")
 
-	interactive = flag.Bool("interactive", default_interactive, "Run in interactive mode.")
+	interactive = flag.Bool("cli", default_interactive, "Run in interactive mode.")
 
 	debug = flag.Bool("debug", default_debug, "Print options values.")
 )
 
-func init() {
-	flag.Parse()
-}
-
+// NOTE: This function should be called only after calling "flag.Parse" in "main".
+// It populates an Options object with the options set during invocation or their default values.
 func get_options() Options {
 	return Options{
 		name:                *name,
@@ -81,11 +80,14 @@ func get_options() Options {
 	}
 }
 
+// This function will be called in "main" if the user invokes the program in interactive mode.
 func get_options_interactively(opts Options) Options {
-	prompt := `Let's setup your dynamic wallpaper!
-[34mHint: [3;39mLeave it blank to accept a default value.[0m`
 
-	fmt.Println(prompt)
+	// NOTE: This works, but I'll be happier if prompts, colours, formatting, etc. could be handled
+	// by its own functions or module.
+
+	fmt.Println("Let's setup your dynamic wallpaper!\n" +
+		"\x1b[34mHint: \x1b[3;39mLeave it blank to accept the default value.\x1b[0m")
 
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -102,6 +104,12 @@ func get_options_interactively(opts Options) Options {
 	return opts
 }
 
+//////////////
+// Internal //
+//////////////
+
+// These functions are used internally by the program.
+
 func get_option_name(scanner *bufio.Scanner) string {
 
 	prompt("Give this wallpaper a distinct name.", "", default_name)
@@ -114,7 +122,7 @@ func get_option_name(scanner *bufio.Scanner) string {
 		if is_a_valid_name(new_name) {
 			break
 		}
-		fmt.Printf("== Sorry! \"%s\" is not a valid name.\nTry again: ", new_name)
+		fmt.Print(Oops("name", new_name))
 	}
 
 	if new_name == "" {
@@ -157,7 +165,7 @@ Examples:
 		if err == nil {
 			return seconds
 		}
-		fmt.Printf("== Sorry! \"%s\" is not a valid duration.\nTry again: ", text)
+		fmt.Print(Oops("duration", text))
 	}
 }
 
@@ -178,7 +186,7 @@ delete some images you will have to fix or remake the wallpaper.`,
 		if err == nil {
 			return copy
 		}
-		fmt.Printf("== Sorry! I don't know what \"%s\" is.\nTry again: ", text)
+		fmt.Print(Oops("copy", text))
 	}
 }
 
@@ -200,7 +208,7 @@ the current directory for later use.`,
 		if err == nil {
 			return copy
 		}
-		fmt.Printf("== Sorry! I don't know what \"%s\" is.\nTry again: ", text)
+		fmt.Print(Oops("install", text))
 	}
 }
 
@@ -217,7 +225,7 @@ func get_option_transition(scanner *bufio.Scanner) bool {
 		if err == nil {
 			return copy
 		}
-		fmt.Printf("== Sorry! I don't know what \"%s\" is.\nTry again: ", text)
+		fmt.Print(Oops("transition", text))
 	}
 }
 
@@ -241,7 +249,7 @@ Examples:
 		if err == nil {
 			return seconds
 		}
-		fmt.Printf("== Sorry! \"%s\" is not a valid duration.\nTry again: ", text)
+		fmt.Print(Oops("transition duration", text))
 	}
 }
 
@@ -337,6 +345,10 @@ func prompt(title, help, default_ string) {
   (default: %s): `, title, help, default_)
 
 	fmt.Print(prompt)
+}
+
+func Oops(arg, val string) string {
+	return fmt.Sprintf("== Sorry! \"%s\" doesn't work for \"%s\".\nTry again: ", val, arg)
 }
 
 func get_booleaan(text string) (bool, error) {

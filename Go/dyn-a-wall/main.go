@@ -7,12 +7,15 @@
 package main
 
 import (
+	"flag"
 	"log"
 )
 
 func main() {
 	// Parse command line arguments and set the program options accordingly.
 	// Every option has a default value, so invoking the program without arguments is valid.
+	flag.Parse()
+
 	options := get_options()
 
 	// If invoked in interactive mode (with `--interactive`) the user can interact with the CLI
