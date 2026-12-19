@@ -97,7 +97,9 @@ func make_slide_show_dir(base_dir string, wallpaper_name string) (string, error)
 	return slide_show_dir_path, nil
 }
 
-func make_directories(base_dir string, wallpaper_name string) (wallpaper_dir_path, slide_show_dir_path string, err error) {
+func make_directories(base_dir string, wallpaper_name string) (
+	wallpaper_dir_path, slide_show_dir_path string, err error) {
+
 	wallpaper_dir_path, err = make_wallpaper_dir(base_dir)
 	if err != nil {
 		return "", "", err
