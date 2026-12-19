@@ -82,6 +82,11 @@ func get_options() Options {
 }
 
 func get_options_interactively(opts Options) Options {
+	help := "Let's setup your dynamic wallpaper!\n" +
+		"\x1b[34mHint: \x1b[3;39mLeave it blank to accept a default value.\x1b[0m\n"
+
+	fmt.Println(help)
+
 	scanner := bufio.NewScanner(os.Stdin)
 
 	opts.name = get_option_name(scanner)
