@@ -145,7 +145,7 @@ func get_option_image_duration(scanner *bufio.Scanner) int {
 Examples:
     2h (two hours)
     5m (five minutes)
-    300s (also five minutes, but in seconds)`, strconv.Itoa(default_duration))
+    300s (also five minutes, but in seconds)`, as_time(default_duration))
 
 	for {
 		scanner.Scan()
@@ -229,7 +229,7 @@ Examples:
     2h (two hours)
     5m (five minutes)
     300s (also five minutes, but in seconds)`,
-		strconv.Itoa(default_transition_duration))
+		as_time(default_transition_duration))
 
 	for {
 		scanner.Scan()
@@ -283,6 +283,37 @@ func get_seconds(time string) (int, error) {
 	}
 
 	return seconds * multiplier, nil
+}
+
+func as_time(seconds int) string {
+
+	minutes := seconds / 60
+	hours := minutes / 60
+
+	minutes %= 60
+	seconds %= 60
+
+	var time string
+
+	if hours > 0 {
+		time += fmt.Sprintf("%dh", hours)
+	}
+
+	if minutes > 0 {
+		if time != "" {
+			time += " "
+		}
+		time += fmt.Sprintf("%dm", minutes)
+	}
+
+	if seconds > 0 {
+		if time != "" {
+			time += " "
+		}
+		time += fmt.Sprintf("%ds", seconds)
+	}
+
+	return time
 }
 
 // title and default_ are mandatory.  help is optional.
